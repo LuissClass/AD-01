@@ -20,6 +20,7 @@ public class Main {
             System.out.println("1. Consultas de productos");
             System.out.println("2. Consultas de sucursales");
             System.out.println("3. Consultas de clínicas/hospitales");
+            System.out.println("4. Consultas de examen");
             System.out.println("0. Salir");
             System.out.print("Elige una opción: ");
 
@@ -34,6 +35,9 @@ public class Main {
                     break;
                 case 3:
                     menuClinicas();
+                    break;
+                case 4:
+                    menuExamen();
                     break;
                 case 0:
                     System.out.println("Fin del programa.");
@@ -309,4 +313,81 @@ public class Main {
 
         } while (opcion != 0);
     }
+
+    private static void menuExamen() {
+
+        ConsultasExamen ce = new ConsultasExamen();
+        String archivo = "C:/ejercicios/Productos.xml";
+
+        int opcion;
+
+        do {
+            System.out.println("\n===== CONSULTAS DE SUCURSALES =====");
+            System.out.println("1. Lista de productos cuyo estos actual esta por debajo del stock minimo");
+            System.out.print("Elige una opción: ");
+
+            String xquery = null;
+
+            opcion = leerEntero();
+
+
+            switch (opcion) {
+                case 1:
+                    xquery = ce.productosStockDebajoDeStockMinimo();
+                    break;
+                case 2:
+                    xquery = ce.productosOrdenados();
+                    break;
+                case 3:
+                    xquery = ce.zona10();
+                    break;
+                case 4:
+                    xquery = ce.contarProducsZona10();
+                    break;
+                case 5:
+                    xquery = ce.precioMayor5OrdenadoStockActualDescendente();
+                    break;
+                case 6:
+                    xquery = ce.denominacionYPrecioDeProducsConStockDebajoDelMinimo();
+                    break;
+                case 7:
+                    xquery = ce.sumaStockActualProductosZona20();
+                    break;
+                case 8:
+                    xquery = ce.precioEntre40Y100();
+                    break;
+                case 9:
+                    xquery = ce.producMasCaro();
+                    break;
+                case 10:
+                    xquery = ce.denominacionYStockDeLosProducStockBajoEnZona10();
+                    break;
+                case 0:
+                    break;
+
+                default:
+                    System.out.println("Opción no válida.");
+            }
+
+            try {
+                XdmValue resultado =
+                        Operaciones.ejecutarConsulta(xquery, archivo);
+
+                if (resultado.size() == 0) {
+                    System.out.println("No se encontraron resultados.");
+                } else {
+                    for (XdmItem item : resultado) {
+                        System.out.println(item);
+                    }
+                }
+
+            } catch (SaxonApiException e) {
+                System.out.println("Error al ejecutar la consulta XQuery.");
+                e.printStackTrace();
+            }
+
+        } while (opcion != 0);
+    }
+
+
 }
